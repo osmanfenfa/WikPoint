@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">WikPoint Agent</string>
+    <string name="disclosure">This phone will be enrolled in a WikPoint security console run by your administrator.\n\nAbout every 15 minutes the app sends:\n• phone model, Android version and security patch level\n• whether a screen lock and encryption are on\n• whether the phone is rooted or has developer options / USB debugging on\n\nIt does NOT collect messages, photos, files, contacts, calls, browsing, keystrokes, passwords or location.\n\nA notification stays visible while monitoring is active. You can stop at any time from this screen.</string>
+    <string name="consent">I understand and agree to enroll this phone</string>
+    <string name="server_hint">Server URL (https://…)</string>
+    <string name="code_hint">Enrollment code (XXXX-XXXX-XXXX)</string>
+    <string name="enroll">Enroll</string>
+    <string name="unenroll">Stop monitoring</string>
+    <string name="report_now">Send report now</string>
+    <string name="channel_name">Monitoring status</string>
+    <string name="notif_title">WikPoint monitoring is active</string>
+    <string name="notif_text">Security settings are reported to your administrator. Tap to view or stop.</string>
+</resources>

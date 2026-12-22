@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WikPoint Console</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="login-view" class="login" hidden>
+    <form id="login-form" class="login-card">
+      <h1>WikPoint</h1>
+      <p class="muted">Security monitoring console</p>
+      <label for="password">Admin password</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <button type="submit">Sign in</button>
+      <p id="login-error" class="error" role="alert"></p>
+    </form>
+  </section>
+
+  <div id="app-view" hidden>
+    <header class="topbar">
+      <div class="brand">WikPoint <span class="muted">Console</span></div>
+      <nav>
+        <button id="nav-fleet" class="tab active" type="button">Fleet</button>
+        <button id="nav-alerts" class="tab" type="button">Alerts <span id="alerts-badge" class="badge" hidden>0</span></button>
+        <button id="nav-audit" class="tab" type="button">Audit log</button>
+      </nav>
+      <div class="actions">
+        <button id="btn-report" class="ghost" type="button">Export report</button>
+        <button id="btn-enroll" type="button">Enroll a device</button>
+        <button id="btn-logout" class="ghost" type="button">Sign out</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="fleet-view">
+        <div class="tiles tiles-5">
+          <div class="tile"><div class="tile-label">Devices</div><div id="t-devices" class="tile-value">–</div></div>
+          <div class="tile"><div class="tile-label">Online</div><div id="t-online" class="tile-value">–</div></div>
+          <div class="tile"><div class="tile-label">Fleet compliance</div><div id="t-compliance" class="tile-value">–</div></div>
+          <div class="tile"><div class="tile-label">Open alerts</div><div id="t-alerts" class="tile-value">–</div></div>
+          <div class="tile"><div class="tile-label">Critical / High</div><div id="t-crit" class="tile-value">–</div></div>
+        </div>
+
+        <div class="split">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Devices</h2>
+              <span id="refreshed" class="muted small"></span>
+            </div>
+            <table class="fleet">
+              <thead><tr>
+                <th>Status</th><th>Device</th><th>Platform</th><th>Compliance</th><th>Risk</th><th>Open</th><th>Last seen</th>
+              </tr></thead>
+              <tbody id="fleet-body"></tbody>
+            </table>
+            <p id="fleet-empty" class="empty" hidden>No devices yet. Click <b>Enroll a device</b> to get a code.</p>
+          </div>
+
+          <aside id="detail" class="panel detail" hidden></aside>
+        </div>
+      </section>
+
+      <section id="alerts-view" class="panel" hidden>
+        <div class="panel-head">
+          <h2>Alerts</h2>
+          <div class="actions">
+            <label class="muted small"><input id="alerts-show-all" type="checkbox"> Show acknowledged</label>
+            <button id="btn-ack-all" class="ghost" type="button">Acknowledge all</button>
+          </div>
+        </div>
+        <table class="fleet">
+          <thead><tr><th>Time</th><th>Severity</th><th>Device</th><th>Alert</th><th></th></tr></thead>
+          <tbody id="alerts-body"></tbody>
+        </table>
+        <p id="alerts-empty" class="empty" hidden>No alerts. All devices are healthy.</p>
+      </section>
+
+      <section id="audit-view" class="panel" hidden>
+        <div class="panel-head"><h2>Audit log</h2><span class="muted small">Last 200 actions</span></div>
+        <table class="fleet">
+          <thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Target</th><th>Detail</th></tr></thead>
+          <tbody id="audit-body"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="enroll-dialog">
+    <form id="enroll-form" method="dialog">
+      <h2>Enroll a device</h2>
+      <p class="muted">Creates a one-time code. Enter it on the device when installing the agent. The device user sees exactly what is collected and must accept.</p>
+      <label for="enroll-label">Label</label>
+      <input id="enroll-label" maxlength="80" placeholder="e.g. Finance laptop 3" required>
+      <label for="enroll-ttl">Code valid for</label>
+      <select id="enroll-ttl">
+        <option value="60">1 hour</option>
+        <option value="1440">24 hours</option>
+        <option value="10080">7 days</option>
+      </select>
+      <div id="enroll-result" class="enroll-result" hidden>
+        <div class="muted small">Enrollment code</div>
+        <div id="enroll-code" class="code"></div>
+        <div id="enroll-expiry" class="muted small"></div>
+        <div class="muted small cmd-label">Computer: run this in a terminal on the device, from the agent folder:</div>
+        <pre id="enroll-cmd" class="cmd"></pre>
+        <button id="enroll-copy" class="ghost" type="button">Copy command</button>
+        <div id="enroll-phone" class="muted small cmd-label"></div>
+      </div>
+      <div class="dialog-actions">
+        <button id="enroll-close" class="ghost" type="button">Close</button>
+        <button id="enroll-create" type="submit">Create code</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

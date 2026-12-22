@@ -1,0 +1,17 @@
+# systemd user service for the WikPoint agent (Linux).
+#   cp packaging/wikpoint-agent.service ~/.config/systemd/user/
+#   edit WorkingDirectory to point at this agent folder
+#   systemctl --user daemon-reload && systemctl --user enable --now wikpoint-agent
+[Unit]
+Description=WikPoint security posture agent
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/wikpoint/agent
+ExecStart=/usr/bin/python3 -m wikpoint_agent run
+Restart=always
+RestartSec=30
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target
